@@ -2,7 +2,7 @@
 
 ## 프로젝트 개요
 
-메모 CRUD 기능을 제공하는 Next.js 웹 애플리케이션. 브라우저 LocalStorage를 사용하여 데이터를 영속화하며, 카테고리 분류 및 검색 기능을 지원한다.
+메모 CRUD 기능을 제공하는 Next.js 웹 애플리케이션. Supabase(DB + 이메일 매직링크 인증)에 서버 액션으로 데이터를 저장하며, 사용자별 메모 격리(RLS), 카테고리 분류 및 검색 기능을 지원한다.
 
 ## Tech Stack
 
@@ -11,7 +11,8 @@
 - **UI:** React 19.1.0 + Tailwind CSS 4.x
 - **State:** Client-side state (useState, useCallback, useMemo)
 - **Markdown:** @uiw/react-md-editor (SSR 비활성 dynamic import)
-- **Persistence:** Browser LocalStorage
+- **Persistence:** Supabase Postgres (서버 액션 + @supabase/ssr, RLS로 사용자별 격리)
+- **Auth:** Supabase Auth 이메일 매직링크 (`src/proxy.ts`가 세션 갱신 및 미로그인 차단)
 - **Testing:** Playwright (E2E)
 - **Linting:** ESLint + Prettier
 
@@ -45,7 +46,7 @@ npm run test:ui
 ### Immutable (절대 위반 금지)
 
 1. `'use client'` 지시문이 필요한 컴포넌트에서 반드시 명시할 것
-2. LocalStorage 접근 시 SSR 환경 체크 (`typeof window === 'undefined'`) 필수
+2. DB 접근과 Supabase 키는 서버 코드(서버 액션/라우트/proxy)에서만 사용하고 클라이언트 번들에 노출하지 않을 것. 서버 코드의 인증 판단은 `getClaims()`(`getAuthedContext`)만 신뢰 (`getSession()` 금지)
 3. 메모 ID 생성은 uuid v4만 사용
 4. TypeScript strict mode 위반 금지
 
@@ -105,4 +106,4 @@ src/
 - **[UI 컴포넌트 (Components)](./src/components/AGENTS.md)** — 재사용 가능한 UI 컴포넌트 작성/수정 시
 - **[상태 관리 (Hooks)](./src/hooks/AGENTS.md)** — 커스텀 훅 및 상태 로직 작업 시
 - **[타입 정의 (Types)](./src/types/AGENTS.md)** — 인터페이스 및 타입 정의 시
-- **[유틸리티 (Utils)](./src/utils/AGENTS.md)** — 헬퍼 함수 및 LocalStorage 로직 작업 시
+- **[유틸리티 (Utils)](./src/utils/AGENTS.md)** — 헬퍼 함수 및 Supabase 클라이언트 작업 시

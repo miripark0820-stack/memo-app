@@ -1,9 +1,9 @@
 const CATEGORY_COLORS: Record<string, string> = {
-  personal: 'bg-blue-100 text-blue-800',
-  work: 'bg-green-100 text-green-800',
-  study: 'bg-purple-100 text-purple-800',
-  idea: 'bg-yellow-100 text-yellow-800',
-  other: 'bg-gray-100 text-gray-800',
+  personal: 'bg-blue-900/40 text-blue-300',
+  work: 'bg-green-900/40 text-green-300',
+  study: 'bg-purple-900/40 text-purple-300',
+  idea: 'bg-yellow-900/40 text-yellow-300',
+  other: 'bg-gray-800 text-gray-200',
 }
 
 export function formatDate(dateString: string): string {

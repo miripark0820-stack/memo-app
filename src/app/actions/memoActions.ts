@@ -3,7 +3,7 @@
 import { GoogleGenAI } from '@google/genai'
 import { v4 as uuidv4 } from 'uuid'
 import { Memo, MemoFormData } from '@/types/memo'
-import { createSupabaseClient } from '@/utils/supabase/server'
+import { getAuthedContext } from '@/utils/supabase/server'
 
 const TABLE = 'memos'
 const MODEL = 'gemini-3.1-flash-lite'
@@ -29,9 +29,17 @@ const toMemo = (row: MemoRow): Memo => ({
   updatedAt: row.updated_at,
 })
 
+// 로그인한 사용자의 Supabase 클라이언트 (RLS가 본인 메모만 허용). 미로그인은 오류
+async function requireSupabase() {
+  const ctx = await getAuthedContext()
+  if (!ctx) throw new Error('로그인이 필요합니다.')
+  return ctx.supabase
+}
+
 // 메모 목록 조회 (최신순)
 export async function getMemosAction(): Promise<Memo[]> {
-  const { data, error } = await createSupabaseClient()
+  const supabase = await requireSupabase()
+  const { data, error } = await supabase
     .from(TABLE)
     .select('*')
     .order('created_at', { ascending: false })
@@ -44,7 +52,8 @@ export async function getMemosAction(): Promise<Memo[]> {
 
 // 메모 생성
 export async function createMemoAction(formData: MemoFormData): Promise<Memo> {
-  const { data, error } = await createSupabaseClient()
+  const supabase = await requireSupabase()
+  const { data, error } = await supabase
     .from(TABLE)
     .insert({
       id: uuidv4(),
@@ -67,7 +76,8 @@ export async function updateMemoAction(
   id: string,
   formData: MemoFormData
 ): Promise<Memo> {
-  const { data, error } = await createSupabaseClient()
+  const supabase = await requireSupabase()
+  const { data, error } = await supabase
     .from(TABLE)
     .update({
       title: formData.title,
@@ -88,10 +98,8 @@ export async function updateMemoAction(
 
 // 메모 삭제
 export async function deleteMemoAction(id: string): Promise<void> {
-  const { error } = await createSupabaseClient()
-    .from(TABLE)
-    .delete()
-    .eq('id', id)
+  const supabase = await requireSupabase()
+  const { error } = await supabase.from(TABLE).delete().eq('id', id)
   if (error) {
     console.error('메모 삭제 실패:', error)
     throw new Error('메모를 삭제하지 못했습니다.')
@@ -100,10 +108,8 @@ export async function deleteMemoAction(id: string): Promise<void> {
 
 // 모든 메모 삭제
 export async function clearMemosAction(): Promise<void> {
-  const { error } = await createSupabaseClient()
-    .from(TABLE)
-    .delete()
-    .not('id', 'is', null)
+  const supabase = await requireSupabase()
+  const { error } = await supabase.from(TABLE).delete().not('id', 'is', null)
   if (error) {
     console.error('메모 전체 삭제 실패:', error)
     throw new Error('메모를 삭제하지 못했습니다.')
@@ -115,6 +121,8 @@ export async function summarizeMemoAction(
   title: string,
   content: string
 ): Promise<{ summary: string } | { error: string }> {
+  if (!(await getAuthedContext())) return { error: '로그인이 필요합니다.' }
+
   const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) {
     return { error: '서버에 GEMINI_API_KEY가 설정되어 있지 않습니다.' }

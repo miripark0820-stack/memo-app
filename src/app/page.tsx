@@ -6,6 +6,7 @@ import { Memo, MemoFormData } from '@/types/memo'
 import MemoList from '@/components/MemoList'
 import MemoForm from '@/components/MemoForm'
 import MemoViewer from '@/components/MemoViewer'
+import UserMenu from '@/components/UserMenu'
 
 export default function Home() {
   const {
@@ -65,14 +66,14 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-950">
       {/* 헤더 */}
-      <header className="bg-white border-b border-gray-200">
+      <header className="bg-gray-900 border-b border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
               <div className="flex-shrink-0">
-                <h1 className="text-2xl font-bold text-gray-900">📝 메모 앱</h1>
+                <h1 className="text-2xl font-bold text-gray-100">📝 메모 앱</h1>
               </div>
             </div>
 
@@ -96,6 +97,7 @@ export default function Home() {
                 </svg>
                 새 메모
               </button>
+              <UserMenu />
             </div>
           </div>
         </div>
@@ -106,7 +108,7 @@ export default function Home() {
         {error && (
           <div
             role="alert"
-            className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="mb-4 rounded-lg border border-red-900 bg-red-950/40 px-4 py-3 text-sm text-red-300"
           >
             {error}
           </div>

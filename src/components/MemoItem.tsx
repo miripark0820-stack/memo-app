@@ -1,11 +1,7 @@
 'use client'
 
 import { Memo, MEMO_CATEGORIES } from '@/types/memo'
-import {
-  formatDate,
-  getCategoryColor,
-  stripMarkdown,
-} from '@/utils/memoFormat'
+import { formatDate, getCategoryColor, stripMarkdown } from '@/utils/memoFormat'
 
 interface MemoItemProps {
   memo: Memo
@@ -28,12 +24,12 @@ export default function MemoItem({
       }}
       tabIndex={0}
       data-testid="memo-card"
-      className="bg-white rounded-lg shadow-md border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-200 cursor-pointer"
+      className="bg-gray-900 rounded-lg shadow-md border border-gray-700 p-6 hover:shadow-lg transition-shadow duration-200 cursor-pointer"
     >
       {/* 헤더 */}
       <div className="flex justify-between items-start mb-3">
         <div className="flex-1">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2 line-clamp-2">
+          <h3 className="text-lg font-semibold text-gray-100 mb-2 line-clamp-2">
             {memo.title}
           </h3>
           <div className="flex items-center gap-2">
@@ -43,7 +39,7 @@ export default function MemoItem({
               {MEMO_CATEGORIES[memo.category as keyof typeof MEMO_CATEGORIES] ||
                 memo.category}
             </span>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-400">
               {formatDate(memo.updatedAt)}
             </span>
           </div>
@@ -56,7 +52,7 @@ export default function MemoItem({
               e.stopPropagation()
               onEdit(memo)
             }}
-            className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+            className="p-2 text-gray-400 hover:text-blue-300 hover:bg-blue-950/40 rounded-lg transition-colors"
             title="편집"
           >
             <svg
@@ -80,7 +76,7 @@ export default function MemoItem({
                 onDelete(memo.id)
               }
             }}
-            className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+            className="p-2 text-gray-400 hover:text-red-400 hover:bg-red-950/40 rounded-lg transition-colors"
             title="삭제"
           >
             <svg
@@ -102,7 +98,7 @@ export default function MemoItem({
 
       {/* 내용 */}
       <div className="mb-4">
-        <p className="text-gray-700 text-sm leading-relaxed line-clamp-3">
+        <p className="text-gray-300 text-sm leading-relaxed line-clamp-3">
           {stripMarkdown(memo.content)}
         </p>
       </div>
@@ -113,7 +109,7 @@ export default function MemoItem({
           {memo.tags.map((tag, index) => (
             <span
               key={index}
-              className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-md"
+              className="px-2 py-1 bg-gray-800 text-gray-400 text-xs rounded-md"
             >
               #{tag}
             </span>

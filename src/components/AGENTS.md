@@ -11,13 +11,13 @@
 
 ## 컴포넌트 목록
 
-| 파일 | 역할 |
-|------|------|
-| `MemoForm.tsx` | 메모 생성/편집 모달 폼 (내용은 MDEditor, 편집+실시간 프리뷰 `live` 모드) |
-| `MemoItem.tsx` | 개별 메모 카드 렌더링 |
-| `MemoList.tsx` | 메모 목록 및 필터/검색 UI |
-| `MemoViewer.tsx` | 메모 상세 보기 모달 (ESC/배경 클릭으로 닫기, 편집/삭제 버튼, 마크다운 렌더링) |
-| `MarkdownPreview.tsx` | 마크다운 읽기 전용 렌더러 (`@uiw/react-md-editor`, dynamic import) |
+| 파일                  | 역할                                                                          |
+| --------------------- | ----------------------------------------------------------------------------- |
+| `MemoForm.tsx`        | 메모 생성/편집 모달 폼 (내용은 MDEditor, 편집+실시간 프리뷰 `live` 모드)      |
+| `MemoItem.tsx`        | 개별 메모 카드 렌더링                                                         |
+| `MemoList.tsx`        | 메모 목록 및 필터/검색 UI                                                     |
+| `MemoViewer.tsx`      | 메모 상세 보기 모달 (ESC/배경 클릭으로 닫기, 편집/삭제 버튼, 마크다운 렌더링) |
+| `MarkdownPreview.tsx` | 마크다운 읽기 전용 렌더러 (`@uiw/react-md-editor`, dynamic import)            |
 
 ## Implementation Patterns
 
@@ -35,11 +35,7 @@ interface ComponentNameProps {
 export default function ComponentName({ ...props }: ComponentNameProps) {
   // 상태 및 로직
 
-  return (
-    <div className="...">
-      {/* JSX */}
-    </div>
-  )
+  return <div className="...">{/* JSX */}</div>
 }
 ```
 

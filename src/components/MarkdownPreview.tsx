@@ -14,7 +14,7 @@ interface MarkdownPreviewProps {
 
 export default function MarkdownPreview({ source }: MarkdownPreviewProps) {
   return (
-    <div data-color-mode="light" data-testid="markdown-preview">
+    <div data-color-mode="dark" data-testid="markdown-preview">
       <Markdown
         source={source}
         className="!bg-transparent !text-sm"

@@ -14,7 +14,7 @@ Next.js 15 App Router 기반 페이지 및 레이아웃 정의. 현재 단일 �
 
 - Next.js App Router (pages 디렉토리 아님)
 - 현재 모든 페이지는 `'use client'` 클라이언트 컴포넌트
-- SSR/SSG 미사용 (LocalStorage 의존으로 인해)
+- 데이터는 서버 액션(`app/actions/`)으로 Supabase에 저장. `/login`, `/auth/callback`을 제외한 모든 경로는 `src/proxy.ts`가 로그인 여부를 검사
 
 ## 파일 구조
 
@@ -41,11 +41,7 @@ export default function NewPage() {
 
   if (loading) return <div>Loading...</div>
 
-  return (
-    <div className="min-h-screen bg-gray-50">
-      {/* 콘텐츠 */}
-    </div>
-  )
+  return <div className="min-h-screen bg-gray-50">{/* 콘텐츠 */}</div>
 }
 ```
 
@@ -64,12 +60,12 @@ export default function NewPage() {
 
 ### Don'ts
 
-- Server Components에서 LocalStorage 접근 시도 금지
+- 클라이언트 컴포넌트에서 Supabase 키/클라이언트 직접 사용 금지 (서버 액션 경유)
 - `pages/` 디렉토리 사용 금지 (App Router 전용)
 - `getServerSideProps`, `getStaticProps` 사용 금지 (레거시 패턴)
 
 ## 자주 발생하는 실수
 
 1. `'use client'` 누락으로 인한 hydration 에러
-2. useState 초기값에서 LocalStorage 직접 접근 (SSR 에러 유발)
+2. 서버 액션에서 로그인 확인 없이 DB 접근 (RLS가 막지만 오류 메시지가 불친절해짐)
 3. 서버 컴포넌트에서 브라우저 API 호출

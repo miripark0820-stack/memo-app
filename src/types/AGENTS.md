@@ -16,13 +16,13 @@ TypeScript 타입 및 인터페이스 정의. 애플리케이션 전체에서 �
 ```typescript
 // 메모 엔티티
 interface Memo {
-  id: string          // UUID v4
-  title: string       // 제목 (필수)
-  content: string     // 내용 (필수)
-  category: string    // 카테고리 키
-  tags: string[]      // 태그 배열
-  createdAt: string   // ISO 8601 문자열
-  updatedAt: string   // ISO 8601 문자열
+  id: string // UUID v4
+  title: string // 제목 (필수)
+  content: string // 내용 (필수)
+  category: string // 카테고리 키
+  tags: string[] // 태그 배열
+  createdAt: string // ISO 8601 문자열
+  updatedAt: string // ISO 8601 문자열
 }
 
 // 폼 데이터 (생성/수정용)

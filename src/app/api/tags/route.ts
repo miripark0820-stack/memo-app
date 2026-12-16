@@ -1,10 +1,15 @@
 import { GoogleGenAI, Type } from '@google/genai'
+import { getAuthedContext } from '@/utils/supabase/server'
 
 const MODEL = 'gemini-3.1-flash-lite'
 const MAX_CONTENT_LENGTH = 20000
 const MAX_TAGS = 5
 
 export async function POST(request: Request) {
+  if (!(await getAuthedContext())) {
+    return Response.json({ error: '로그인이 필요합니다.' }, { status: 401 })
+  }
+
   const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) {
     return Response.json(

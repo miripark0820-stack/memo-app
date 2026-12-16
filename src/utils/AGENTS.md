@@ -10,10 +10,10 @@
 
 ## 유틸리티 목록
 
-| 파일 | 역할 |
-|------|------|
+| 파일              | 역할                   |
+| ----------------- | ---------------------- |
 | `localStorage.ts` | LocalStorage CRUD 래퍼 |
-| `seedData.ts` | 초기 샘플 데이터 시딩 |
+| `seedData.ts`     | 초기 샘플 데이터 시딩  |
 
 ## localStorage.ts 구조
 
@@ -92,14 +92,17 @@ export const utilName = {
 ## LocalStorage 키 관리
 
 현재 사용 중인 키:
+
 - `memo-app-memos` — 메모 데이터 저장
 
 새 키 추가 시:
+
 - 접두사 `memo-app-` 사용
 - 상수로 정의하여 중앙 관리
 
 ## 테스트 고려사항
 
 유틸리티 함수는 단위 테스트하기 용이함:
+
 - 순수 함수는 입력 -> 출력 테스트
 - LocalStorage 의존 함수는 모킹 필요

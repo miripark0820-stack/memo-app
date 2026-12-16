@@ -13,8 +13,8 @@
 
 ## 훅 목록
 
-| 파일 | 역할 | 반환값 |
-|------|------|--------|
+| 파일          | 역할                | 반환값                             |
+| ------------- | ------------------- | ---------------------------------- |
 | `useMemos.ts` | 메모 상태 전체 관리 | memos, CRUD 함수, 필터 함수, stats |
 
 ## useMemos 구조
@@ -22,25 +22,25 @@
 ```tsx
 const {
   // 상태
-  memos,              // 필터링된 메모 배열
-  allMemos,           // 전체 메모 배열
-  loading,            // 로딩 상태
-  searchQuery,        // 현재 검색어
-  selectedCategory,   // 선택된 카테고리
-  stats,              // 통계 (total, byCategory, filtered)
+  memos, // 필터링된 메모 배열
+  allMemos, // 전체 메모 배열
+  loading, // 로딩 상태
+  searchQuery, // 현재 검색어
+  selectedCategory, // 선택된 카테고리
+  stats, // 통계 (total, byCategory, filtered)
 
   // CRUD
-  createMemo,         // (formData) => Memo
-  updateMemo,         // (id, formData) => void
-  deleteMemo,         // (id) => void
-  getMemoById,        // (id) => Memo | undefined
+  createMemo, // (formData) => Memo
+  updateMemo, // (id, formData) => void
+  deleteMemo, // (id) => void
+  getMemoById, // (id) => Memo | undefined
 
   // 필터링
-  searchMemos,        // (query) => void
-  filterByCategory,   // (category) => void
+  searchMemos, // (query) => void
+  filterByCategory, // (category) => void
 
   // 유틸리티
-  clearAllMemos,      // () => void
+  clearAllMemos, // () => void
 } = useMemos()
 ```
 

@@ -84,7 +84,7 @@ export default function MemoViewer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="memo-viewer-title"
-        className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+        className="bg-gray-900 rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
         onClick={e => e.stopPropagation()}
         data-testid="memo-viewer"
       >
@@ -94,7 +94,7 @@ export default function MemoViewer({
             <div className="flex-1 min-w-0">
               <h2
                 id="memo-viewer-title"
-                className="text-xl font-semibold text-gray-900 mb-2 break-words"
+                className="text-xl font-semibold text-gray-100 mb-2 break-words"
               >
                 {memo.title}
               </h2>
@@ -102,13 +102,14 @@ export default function MemoViewer({
                 <span
                   className={`px-2 py-1 rounded-full text-xs font-medium ${getCategoryColor(memo.category)}`}
                 >
-                  {MEMO_CATEGORIES[memo.category as keyof typeof MEMO_CATEGORIES] ||
-                    memo.category}
+                  {MEMO_CATEGORIES[
+                    memo.category as keyof typeof MEMO_CATEGORIES
+                  ] || memo.category}
                 </span>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-gray-400">
                   수정 {formatDate(memo.updatedAt)}
                 </span>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-gray-400">
                   작성 {formatDate(memo.createdAt)}
                 </span>
               </div>
@@ -117,7 +118,7 @@ export default function MemoViewer({
               onClick={onClose}
               aria-label="닫기"
               data-testid="memo-viewer-close-btn"
-              className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 text-gray-500 hover:text-gray-300 hover:bg-gray-800 rounded-lg transition-colors"
             >
               <svg
                 className="w-5 h-5"
@@ -142,14 +143,14 @@ export default function MemoViewer({
               onClick={handleSummarize}
               disabled={summaryLoading}
               data-testid="memo-viewer-summarize-btn"
-              className="px-3 py-1.5 text-sm border border-purple-300 text-purple-700 hover:bg-purple-50 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
+              className="px-3 py-1.5 text-sm border border-purple-700 text-purple-300 hover:bg-purple-950/40 disabled:opacity-50 disabled:cursor-not-allowed rounded-lg transition-colors"
             >
               {summaryLoading ? '요약 중...' : 'AI 요약'}
             </button>
             {summary && (
               <div
                 data-testid="memo-viewer-summary"
-                className="mt-3 p-3 bg-purple-50 border border-purple-200 rounded-lg text-sm text-gray-800 whitespace-pre-wrap break-words"
+                className="mt-3 p-3 bg-purple-950/40 border border-purple-800 rounded-lg text-sm text-gray-200 whitespace-pre-wrap break-words"
               >
                 {summary}
               </div>
@@ -158,7 +159,7 @@ export default function MemoViewer({
               <p
                 role="alert"
                 data-testid="memo-viewer-summary-error"
-                className="mt-3 text-sm text-red-600"
+                className="mt-3 text-sm text-red-400"
               >
                 {summaryError}
               </p>
@@ -176,7 +177,7 @@ export default function MemoViewer({
               {memo.tags.map(tag => (
                 <span
                   key={tag}
-                  className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-md"
+                  className="px-2 py-1 bg-gray-800 text-gray-400 text-xs rounded-md"
                 >
                   #{tag}
                 </span>
@@ -189,7 +190,7 @@ export default function MemoViewer({
             <button
               onClick={handleDelete}
               data-testid="memo-viewer-delete-btn"
-              className="flex-1 px-4 py-2 border border-red-300 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+              className="flex-1 px-4 py-2 border border-red-800 text-red-400 hover:bg-red-950/40 rounded-lg transition-colors"
             >
               삭제
             </button>
