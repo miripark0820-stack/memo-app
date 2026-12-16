@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "deep-interview": {
+      "commit": "33d7d902859efde7e08270135fb566ea837dc5e7",
+      "computedHash": "d9159b93b6dca0f6d848313f82ded8d7825abf0d07b42e2e97086fdce4904390",
+      "skillPath": "deep-interview/SKILL.md",
+      "source": "devbrother2024/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
